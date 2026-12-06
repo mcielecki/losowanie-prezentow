@@ -75,13 +75,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const getJSON=f=>fetch(`${f}?t=${Date.now()}`,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 
+// GitHub Pages trzyma pliki w cache do 10 min — wyniki czytamy prosto z repo (API), z fallbackiem na plik ze strony
+const guessRepo=()=>{const h=location.hostname;if(!h.endsWith(".github.io"))return "";const o=h.split(".")[0];const r=location.pathname.split("/").filter(Boolean)[0];return `${o}/${r||h}`};
+const getFresh=f=>{const repo=guessRepo();if(!repo)return getJSON(f);
+  return fetch(`https://api.github.com/repos/${repo}/contents/${f}?ref=main&t=${Date.now()}`,{headers:{Accept:"application/vnd.github.raw+json"}})
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>getJSON(f))};
 let people={},lastDate;
 const fmt=d=>new Date(d).toLocaleString("pl-PL",{dateStyle:"long",timeStyle:"short"});
 const who=id=>people[id]||{name:id};
 
 async function load(){
   try{
-    const [p,d]=await Promise.all([getJSON("people.json"),getJSON("draw.json")]);
+    const [p,d]=await Promise.all([getJSON("people.json"),getFresh("draw.json")]);
     people=Object.fromEntries(p.people.map(x=>[x.id,x]));
     lastDate=d.date;
     if(!d.date||!d.pairs.length){
@@ -97,7 +102,6 @@ async function load(){
 }
 
 // --- admin ---
-const guessRepo=()=>{const h=location.hostname;if(!h.endsWith(".github.io"))return "";const o=h.split(".")[0];const r=location.pathname.split("/").filter(Boolean)[0];return `${o}/${r||h}`};
 const ov=$("ov"),status=$("status");
 const say=(t,err)=>{status.textContent=t;status.className="status"+(err?" err":"")};
 $("adminOpen").onclick=()=>{$("repo").value=store.get("repo")||guessRepo();$("tok").value=store.get("tok");say("");ov.classList.add("on");$("repo").focus()};
@@ -123,8 +127,8 @@ ov.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{
     polling=setInterval(async()=>{n++;const d=await load();
       const changed=d&&(act==="losuj"?d.date&&d.date!==before:!d.date);
       if(changed){clearInterval(polling);say("Gotowe ✔");btns.forEach(x=>x.disabled=false)}
-      else if(n>30){clearInterval(polling);say("Trwa dłużej niż zwykle — sprawdź zakładkę Actions w repo.",1);btns.forEach(x=>x.disabled=false)}
-    },10000);
+      else if(n>24){clearInterval(polling);say("Trwa dłużej niż zwykle — sprawdź zakładkę Actions w repo.",1);btns.forEach(x=>x.disabled=false)}
+    },15000);
   }catch(e){say(`Błąd: ${e.message}. Sprawdź token i nazwę repo.`,1);btns.forEach(x=>x.disabled=false)}
 });
 
