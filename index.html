@@ -11,62 +11,66 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#1b5a45,transparent),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
 h1{font:400 clamp(32px,6vw,52px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h2.sec{font:400 26px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 16px}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
 .lead{color:var(--soft);margin:0 0 8px;max-width:60ch}
-.meta{color:var(--gold);font-size:14px;margin:0 0 28px}
-.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-.tag{position:relative;background:var(--tag);color:var(--tagink);border-radius:10px;padding:30px 16px 18px;text-align:center;box-shadow:0 6px 0 var(--bg2),0 10px 24px rgba(0,0,0,.25);animation:pop .4s both}
+.meta{color:var(--gold);font-size:14px;margin:0 0 28px;min-height:1.5em}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tag{position:relative;background:var(--tag);color:var(--tagink);border:0;border-radius:10px;padding:30px 16px 18px;font:600 18px/1.2 Inter,sans-serif;cursor:pointer;min-height:96px;box-shadow:0 6px 0 var(--bg2),0 10px 24px rgba(0,0,0,.25);transition:transform .15s;text-align:center}
 .tag::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--gold)}
-.from{font:600 18px/1.2 Inter,sans-serif}
-.tag small{display:block;font-size:13px;color:#666;margin-top:2px}
-.arrow{font-size:13px;color:#777;margin:10px 0 2px;text-transform:uppercase;letter-spacing:.08em}
-.to{font:400 28px/1.1 "DM Serif Display",Georgia,serif;color:var(--red)}
-.empty{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:28px;text-align:center;color:var(--soft)}
-footer{margin-top:40px;text-align:center}
-.link{background:none;border:0;color:var(--soft);opacity:.6;font:14px Inter,sans-serif;cursor:pointer;text-decoration:underline}
-@keyframes pop{from{opacity:0;transform:translateY(8px) rotate(-2deg)}}
+.tag small{display:block;font-weight:400;font-size:13px;color:#666;margin-top:4px}
+.tag:hover{transform:translateY(-3px) rotate(-1deg)}
+.tag.seen{opacity:.55}
+.empty{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:28px;text-align:center;color:var(--soft);grid-column:1/-1}
+.all{margin-top:40px;display:none}
+.all.on{display:block}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.list b{font-weight:600}.list span{color:var(--soft);font-size:14px}.list em{font:400 20px "DM Serif Display",Georgia,serif;font-style:normal;color:var(--gold)}
+footer{margin-top:40px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--soft);opacity:.75;font:14px Inter,sans-serif;cursor:pointer;text-decoration:underline;padding:8px}
 .ov{position:fixed;inset:0;background:rgba(5,20,15,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 .ov.on{display:flex}
-.card{background:var(--tag);color:var(--tagink);border-radius:16px;padding:28px 24px;max-width:440px;width:100%;border-top:10px solid var(--red)}
+.card{background:var(--tag);color:var(--tagink);border-radius:16px;padding:28px 24px;max-width:440px;width:100%;text-align:center;border-top:10px solid var(--red)}
 .card h2{font:400 28px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 8px}
-.card p{margin:0 0 14px;color:#444;font-size:14px}
+.card p{margin:0 0 16px;color:#444}
+.card.admin{text-align:left}.card.admin p{font-size:14px}
 .card label{display:block;font:600 13px Inter,sans-serif;margin:12px 0 4px;color:#333}
 .card input{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;font:15px Inter,sans-serif;background:#fff;color:#111}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.big{font:400 clamp(36px,9vw,52px)/1.1 "DM Serif Display",Georgia,serif;color:var(--red);margin:6px 0 18px;min-height:1.2em}
+.big.spin{color:#999}
+.big.done{animation:land .5s}
+@keyframes land{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.card.admin .row{justify-content:flex-start}
 .btn{min-height:44px;padding:10px 20px;border-radius:999px;border:0;font:600 15px Inter,sans-serif;cursor:pointer}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn.p{background:var(--red);color:#fff}.btn.s{background:#e9e4d8;color:#222}
 .status{margin-top:14px;font-size:14px;color:#0f3b2e;min-height:1.4em}
 .status.err{color:var(--red)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>Losowanie prezentów</h1>
-  <p class="lead">Wyniki są jawne — każdy widzi, kto komu kupuje prezent. Nikt nie wylosował siebie ani swojej pary (Marcin z Olą, Mateusz z Lulkiem).</p>
+  <p class="lead">Kliknij <b>swoje</b> imię i wylosuj, komu kupujesz prezent. Nikt nie trafi na siebie ani na swoją parę (Marcin z Olą, Mateusz z Lulkiem).</p>
   <p class="meta" id="meta">Wczytywanie…</p>
   <div class="tags" id="tags"></div>
-  <footer><button class="link" id="adminOpen">Panel admina</button></footer>
+
+  <section class="all" id="all">
+    <h2 class="sec">Wszystkie wyniki</h2>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <footer>
+    <button class="link" id="allBtn" hidden>Pokaż wszystkie wyniki</button>
+    <button class="link" id="adminOpen">Panel admina</button>
+  </footer>
 </main>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="admH">
-  <div class="card">
-    <h2 id="admH">Panel admina</h2>
-    <p>Przyciski uruchamiają GitHub Action, która losuje od nowa lub czyści wyniki. Strona odświeży się sama po ok. 1 minucie. Token zostaje tylko w tej przeglądarce.</p>
-    <label for="repo">Repozytorium (właściciel/nazwa)</label>
-    <input id="repo" placeholder="login/losowanie-prezentow" autocomplete="off">
-    <label for="tok">Token GitHub (fine-grained, uprawnienie Actions: read &amp; write)</label>
-    <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
-    <div class="row">
-      <button class="btn p" data-act="losuj">Losuj od nowa</button>
-      <button class="btn s" data-act="wyczysc">Wyczyść wyniki</button>
-      <button class="btn s" id="adminClose">Zamknij</button>
-    </div>
-    <div class="status" id="status" role="status"></div>
-  </div>
-</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
 
 <script>
 {
@@ -74,63 +78,118 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const getJSON=f=>fetch(`${f}?t=${Date.now()}`,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // GitHub Pages trzyma pliki w cache do 10 min — wyniki czytamy prosto z repo (API), z fallbackiem na plik ze strony
 const guessRepo=()=>{const h=location.hostname;if(!h.endsWith(".github.io"))return "";const o=h.split(".")[0];const r=location.pathname.split("/").filter(Boolean)[0];return `${o}/${r||h}`};
 const getFresh=f=>{const repo=guessRepo();if(!repo)return getJSON(f);
   return fetch(`https://api.github.com/repos/${repo}/contents/${f}?ref=main&t=${Date.now()}`,{headers:{Accept:"application/vnd.github.raw+json"}})
     .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>getJSON(f))};
-let people={},lastDate;
+
+let people=[],byId={},couples=[],draw={date:null,pairs:[]},seen={};
+const label=p=>p.name+(p.note?` (${p.note})`:"");
 const fmt=d=>new Date(d).toLocaleString("pl-PL",{dateStyle:"long",timeStyle:"short"});
-const who=id=>people[id]||{name:id};
+const seenKey=()=>`seen:${draw.date}`;
+const target=id=>(draw.pairs.find(x=>x.from===id)||{}).to;
+const partner=id=>{const c=couples.find(c=>c.includes(id));return c&&c.find(x=>x!==id)};
+
+function render(){
+  const has=draw.date&&draw.pairs.length;
+  $("meta").textContent=has?`Losowanie przygotowane ${fmt(draw.date)}`:"";
+  $("allBtn").hidden=!has;
+  if(!has){$("tags").innerHTML=`<div class="empty">Losowanie jeszcze nie zostało przygotowane. 🎄</div>`;$("all").classList.remove("on");return}
+  $("tags").innerHTML=people.map(p=>`<button class="tag${seen[p.id]?" seen":""}" data-id="${esc(p.id)}">${esc(p.name)}${p.note?`<small>${esc(p.note)}</small>`:""}${seen[p.id]?`<small>już losował(a)</small>`:""}</button>`).join("");
+  $("list").innerHTML=draw.pairs.map(x=>`<li><b>${esc(label(byId[x.from]||{name:x.from}))}</b><span>kupuje dla</span><em>${esc(label(byId[x.to]||{name:x.to}))}</em></li>`).join("");
+}
 
 async function load(){
   try{
     const [p,d]=await Promise.all([getJSON("people.json"),getFresh("draw.json")]);
-    people=Object.fromEntries(p.people.map(x=>[x.id,x]));
-    lastDate=d.date;
-    if(!d.date||!d.pairs.length){
-      $("meta").textContent="";
-      $("tags").innerHTML=`<div class="empty" style="grid-column:1/-1">Losowanie jeszcze się nie odbyło. 🎄</div>`;
-      return d;
-    }
-    $("meta").textContent=`Wylosowano ${fmt(d.date)}`;
-    $("tags").innerHTML=d.pairs.map((x,i)=>{const f=who(x.from),t=who(x.to);
-      return `<div class="tag" style="animation-delay:${i*60}ms"><div class="from">${esc(f.name)}</div>${f.note?`<small>${esc(f.note)}</small>`:""}<div class="arrow">kupuje dla</div><div class="to">${esc(t.name)}</div>${t.note?`<small>${esc(t.note)}</small>`:""}</div>`}).join("");
-    return d;
-  }catch(e){$("meta").textContent="Nie udało się wczytać wyników.";}
+    people=p.people;couples=p.couples||[];byId=Object.fromEntries(people.map(x=>[x.id,x]));draw=d;
+    try{seen=JSON.parse(store.get(seenKey())||"{}")}catch(e){seen={}}
+    render();return d;
+  }catch(e){$("meta").textContent="Nie udało się wczytać losowania.";}
 }
 
-// --- admin ---
-const ov=$("ov"),status=$("status");
-const say=(t,err)=>{status.textContent=t;status.className="status"+(err?" err":"")};
-$("adminOpen").onclick=()=>{$("repo").value=store.get("repo")||guessRepo();$("tok").value=store.get("tok");say("");ov.classList.add("on");$("repo").focus()};
-const close=()=>ov.classList.remove("on");
-$("adminClose").onclick=close;
-ov.addEventListener("click",e=>{if(e.target===ov)close()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+// --- losowanie przez uczestnika ---
+const ov=$("ov"),card=$("card");
+let spinTimer;
+const close=()=>{clearTimeout(spinTimer);ov.classList.remove("on");card.className="card";card.innerHTML="";render()};
+const open=(html,cls="")=>{card.className="card "+cls;card.innerHTML=html;ov.classList.add("on")};
 
+function ask(id){
+  const p=byId[id];
+  open(`<h2>Jesteś ${esc(label(p))}?</h2><p>Upewnij się, że nikt nie patrzy na ekran.</p><div class="row"><button class="btn p" id="yes">Tak, losuję!</button><button class="btn s" id="no">Nie</button></div>`);
+  $("yes").onclick=()=>spin(id);$("no").onclick=close;$("yes").focus();
+}
+
+function spin(id){
+  const p=byId[id],to=target(id);
+  const pool=people.filter(x=>x.id!==id&&x.id!==partner(id));
+  open(`<p>${esc(p.name)}, losuję dla Ciebie…</p><div class="big spin" id="big" aria-live="polite">🎁</div><div class="row" id="after"></div>`);
+  const big=$("big");
+  let i=Math.floor(Math.random()*pool.length),step=0;const steps=reduced?0:22;
+  const tick=()=>{
+    if(step>=steps){
+      big.textContent=byId[to].name;big.className="big done";
+      card.querySelector("p").textContent=`${p.name}, kupujesz prezent dla:`;
+      $("after").innerHTML=`<p style="width:100%;margin:0 0 12px">Zapamiętaj i nikomu nie mów 🎁</p><button class="btn p" id="hide">Schowaj</button>`;
+      seen[id]=1;store.set(seenKey(),JSON.stringify(seen));
+      $("hide").onclick=close;$("hide").focus();return;
+    }
+    big.textContent=pool[i++%pool.length].name;step++;
+    spinTimer=setTimeout(tick,60+step*step*1.1);
+  };
+  tick();
+}
+
+$("tags").addEventListener("click",e=>{const b=e.target.closest(".tag");if(b)ask(b.dataset.id)});
+ov.addEventListener("click",e=>{if(e.target===ov)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on"))close()});
+
+$("allBtn").onclick=()=>{
+  const all=$("all");
+  if(all.classList.contains("on")){all.classList.remove("on");$("allBtn").textContent="Pokaż wszystkie wyniki";return}
+  if(!confirm("Pokazać wyniki wszystkich osób? Zobaczysz też, kto kupuje prezent dla Ciebie."))return;
+  all.classList.add("on");$("allBtn").textContent="Ukryj wszystkie wyniki";all.scrollIntoView({behavior:reduced?"auto":"smooth"});
+};
+
+// --- admin ---
 let polling;
-ov.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{
-  const act=b.dataset.act,repo=$("repo").value.trim(),tok=$("tok").value.trim();
+$("adminOpen").onclick=()=>{
+  const repo=store.get("repo")||guessRepo();
+  open(`<h2>Panel admina</h2>
+    <p>Najprościej: w repo wejdź w <a href="https://github.com/${esc(repo)}/actions/workflows/pages.yml" target="_blank" rel="noopener">Actions → Run workflow</a> i wybierz <b>losuj</b> albo <b>wyczysc</b>.</p>
+    <p>Albo wklej token GitHub i użyj przycisków poniżej. Token zostaje tylko w tej przeglądarce.</p>
+    <label for="repo">Repozytorium</label><input id="repo" value="${esc(repo)}" autocomplete="off">
+    <label for="tok">Token GitHub</label><input id="tok" type="password" value="${esc(store.get("tok"))}" placeholder="ghp_… lub github_pat_…" autocomplete="off">
+    <div class="row"><button class="btn p" data-act="losuj">Losuj od nowa</button><button class="btn s" data-act="wyczysc">Wyczyść</button><button class="btn s" id="admClose">Zamknij</button></div>
+    <div class="status" id="status" role="status"></div>`,"admin");
+  $("admClose").onclick=close;
+  card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>dispatch(b.dataset.act));
+};
+
+async function dispatch(act){
+  const status=$("status"),say=(t,err)=>{status.textContent=t;status.className="status"+(err?" err":"")};
+  const repo=$("repo").value.trim(),tok=$("tok").value.trim();
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return say("Podaj repozytorium w formie login/nazwa.",1);
   if(!tok)return say("Podaj token.",1);
-  if(act==="wyczysc"&&!confirm("Na pewno wyczyścić wyniki?"))return;
+  if(!confirm(act==="losuj"?"Przygotować nowe losowanie? Poprzednie przestanie obowiązywać.":"Na pewno wyczyścić losowanie?"))return;
   store.set("repo",repo);store.set("tok",tok);
-  const btns=ov.querySelectorAll("[data-act]");btns.forEach(x=>x.disabled=true);
+  const btns=card.querySelectorAll("[data-act]");btns.forEach(x=>x.disabled=true);
   say("Uruchamiam…");
   try{
     const r=await fetch(`https://api.github.com/repos/${repo}/actions/workflows/pages.yml/dispatches`,{method:"POST",headers:{Authorization:`Bearer ${tok}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify({ref:"main",inputs:{akcja:act}})});
     if(r.status!==204){const j=await r.json().catch(()=>({}));throw new Error(`${r.status} ${j.message||""}`)}
-    say(act==="losuj"?"Losowanie ruszyło! Czekam na nowe wyniki (ok. 1 min)…":"Czyszczenie ruszyło! Czekam na publikację (ok. 1 min)…");
-    const before=lastDate;clearInterval(polling);let n=0;
+    say("Ruszyło! Czekam na wynik (ok. 1 min)…");
+    const before=draw.date;clearInterval(polling);let n=0;
     polling=setInterval(async()=>{n++;const d=await load();
       const changed=d&&(act==="losuj"?d.date&&d.date!==before:!d.date);
-      if(changed){clearInterval(polling);say("Gotowe ✔");btns.forEach(x=>x.disabled=false)}
-      else if(n>24){clearInterval(polling);say("Trwa dłużej niż zwykle — sprawdź zakładkę Actions w repo.",1);btns.forEach(x=>x.disabled=false)}
+      if(changed){clearInterval(polling);if($("status")){say("Gotowe ✔");btns.forEach(x=>x.disabled=false)}}
+      else if(n>24){clearInterval(polling);if($("status")){say("Trwa dłużej niż zwykle — sprawdź zakładkę Actions w repo.",1);btns.forEach(x=>x.disabled=false)}}
     },15000);
   }catch(e){say(`Błąd: ${e.message}. Sprawdź token i nazwę repo.`,1);btns.forEach(x=>x.disabled=false)}
-});
+}
 
 load();
 }
