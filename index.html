@@ -83,8 +83,13 @@ h1{margin:36px 0 14px;font:400 clamp(44px,10vw,92px)/1 Lobster,Georgia,serif;let
 .empty{grid-column:1/-1;background:rgba(255,255,255,.06);border:2px dashed rgba(246,196,83,.4);border-radius:16px;padding:32px;color:var(--soft);font-size:18px}
 
 /* --- śnieżny dół --- */
-.ground{position:relative;z-index:2;display:block;width:100%;height:120px;margin-top:20px}
-footer{position:relative;z-index:2;background:var(--snow);color:#2b4a3d;text-align:center;padding:0 16px 26px;font-size:14px;margin-top:-2px}
+.ground-wrap{position:relative;z-index:2;height:120px;margin-top:20px;flex:none}
+.ground{position:absolute;inset:0;display:block;width:100%;height:100%}
+.tree{position:absolute;bottom:6px;z-index:1;width:calc(70px*var(--s));height:calc(98px*var(--s));filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.tree+.ground,.ground{z-index:0}
+@media (max-width:640px){.tree:nth-of-type(2),.tree:nth-of-type(3){display:none}}
+footer{position:relative;z-index:2;background:var(--snow);color:#2b4a3d;text-align:center;padding:0 16px 22px;font-size:14px;margin-top:-2px}
+#footTxt{font:400 22px/1.2 Lobster,Georgia,serif;color:var(--red2)}
 footer button{background:none;border:0;color:#2b4a3d;text-decoration:underline;font:inherit;cursor:pointer;padding:8px}
 
 /* --- okno --- */
@@ -130,6 +135,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .list em{font:400 20px Lobster,serif;font-style:normal;color:var(--red2)}
 .list span{color:#666;font-size:13px}
 
+/* desktop: całość mieści się w jednym ekranie, prezenty zawsze w jednej linii */
+@media (min-width:760px){
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  .lights{flex:none;height:min(64px,8vh)}
+  .wrap{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:0;padding-bottom:0}
+  h1{white-space:nowrap;font-size:clamp(44px,min(7.5vw,11vh),96px);margin:0 0 1.5vh}
+  .lead{margin-bottom:2vh}
+  .count{margin-bottom:4vh}
+  .gifts{width:100%;flex-wrap:nowrap}
+  .gift{flex:1 1 0;min-width:0;max-width:min(175px,19vh)}
+  .g-art{height:min(140px,14vh)}
+  .ground-wrap{height:min(110px,13vh);margin-top:2vh}
+  footer{flex:none;padding-bottom:14px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
 </style>
 </head>
@@ -155,11 +174,27 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <div class="gifts" id="gifts"></div>
 </main>
 
-<svg class="ground" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 70 C 200 20 340 100 560 60 S 900 10 1100 55 S 1350 80 1440 40 V120 H0Z" fill="#dfeee6"/>
-  <path d="M0 90 C 240 50 420 120 700 80 S 1100 40 1440 85 V120 H0Z" fill="#fffaf0"/>
-  <g fill="#0f3b2e"><path d="M120 92 l18-46 18 46z"/><path d="M110 104 l28-46 28 46z"/><path d="M1290 82 l16-40 16 40z"/><path d="M1282 96 l24-42 24 42z"/><path d="M1335 98 l14-32 14 32z"/></g>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tree" viewBox="0 0 100 140">
+    <rect x="44" y="118" width="12" height="18" rx="2" fill="#7a4a24"/>
+    <path d="M50 40 L88 122 H12Z" fill="#1f7a4d"/>
+    <path d="M50 24 L80 92 H20Z" fill="#2a9d6a"/>
+    <path d="M50 10 L72 62 H28Z" fill="#3cb87f"/>
+    <path d="M12 122 Q30 112 50 118 T88 122 Z M20 92 Q36 84 50 89 T80 92 Z M28 62 Q40 56 50 60 T72 62 Z" fill="#fff"/>
+    <circle cx="38" cy="104" r="4" fill="#ff4d5e"/><circle cx="62" cy="108" r="4" fill="#f6c453"/><circle cx="56" cy="76" r="3.5" fill="#4cc9f0"/><circle cx="42" cy="50" r="3" fill="#ff4d5e"/>
+    <path d="M50 0 l3.5 7.5 8 .9-6 5.5 1.7 8-7.2-4.1-7.2 4.1 1.7-8-6-5.5 8-.9Z" fill="#f6c453"/>
+  </symbol>
 </svg>
+<div class="ground-wrap" aria-hidden="true">
+  <svg class="tree" style="left:4%;--s:1"><use href="#tree"/></svg>
+  <svg class="tree" style="left:calc(4% + 70px);--s:.7"><use href="#tree"/></svg>
+  <svg class="tree" style="right:calc(4% + 64px);--s:.75"><use href="#tree"/></svg>
+  <svg class="tree" style="right:4%;--s:1.05"><use href="#tree"/></svg>
+  <svg class="ground" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0 70 C 200 20 340 100 560 60 S 900 10 1100 55 S 1350 80 1440 40 V120 H0Z" fill="#dfeee6"/>
+    <path d="M0 90 C 240 50 420 120 700 80 S 1100 40 1440 85 V120 H0Z" fill="#fffaf0"/>
+  </svg>
+</div>
 <footer><span id="footTxt">Wesołych Świąt! ❄</span><span id="adminWrap" hidden> · <button id="adminOpen">Panel admina</button></span></footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
