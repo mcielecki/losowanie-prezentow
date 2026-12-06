@@ -38,7 +38,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,s
 @media (max-width:640px){.bauble.side{display:none}}
 
 .kicker{display:inline-flex;gap:10px;align-items:center;color:var(--gold);font:600 13px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:28px 0 6px}
-h1{margin:0 0 14px;font:400 clamp(44px,10vw,92px)/1 Lobster,Georgia,serif;letter-spacing:.01em;
+h1{margin:36px 0 14px;font:400 clamp(44px,10vw,92px)/1 Lobster,Georgia,serif;letter-spacing:.01em;
   background:linear-gradient(100deg,#f6c453 0%,#fff3c4 22%,#f6c453 40%,#e0a526 60%,#fff3c4 80%,#f6c453 100%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35)) drop-shadow(0 0 22px rgba(246,196,83,.35));animation:shine 6s linear infinite;text-wrap:balance}
 @keyframes shine{to{background-position:-250% 0}}
@@ -48,13 +48,16 @@ h1{margin:0 0 14px;font:400 clamp(44px,10vw,92px)/1 Lobster,Georgia,serif;letter
 .count strong{font:400 26px/1 Lobster,serif;color:var(--gold)}
 
 /* --- prezenty --- */
-.gifts{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:34px 16px;max-width:820px;margin:0 auto}
-.gift{--box:var(--red);--rib:var(--gold);--pat:rgba(255,255,255,.14);position:relative;display:block;flex:0 1 160px;min-width:130px;margin:0;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.gifts{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:28px 14px;max-width:820px;margin:0 auto}
+.gift{--box:var(--red);--rib:var(--gold);--pat:rgba(255,255,255,.14);position:relative;display:block;flex:0 1 128px;min-width:100px;margin:0;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;transition:transform .2s;-webkit-tap-highlight-color:transparent}
 .gift:nth-child(5n+2){--box:#1f7a4d;--rib:#d62839;--pat:rgba(255,255,255,.12)}
 .gift:nth-child(5n+3){--box:#f6c453;--rib:#c1121f;--pat:rgba(255,255,255,.35)}
 .gift:nth-child(5n+4){--box:#f3efe6;--rib:#1f7a4d;--pat:rgba(214,40,57,.18)}
 .gift:nth-child(5n+5){--box:#7b1e2b;--rib:#f6c453;--pat:rgba(255,255,255,.1)}
-.g-art{position:relative;height:150px}
+.g-art{position:relative;height:112px}
+.gifts .g-bow::before,.gifts .g-bow::after{width:26px;height:18px;border-width:5px}
+.gifts .g-tag{font-size:15px;padding:6px 14px 6px 22px}
+.gifts .g-tag::before{left:7px}
 .g-body{position:absolute;left:8%;right:8%;bottom:0;height:62%;border-radius:4px 4px 8px 8px;
   background:linear-gradient(90deg,transparent 43%,var(--rib) 43% 57%,transparent 57%),radial-gradient(var(--pat) 18%,transparent 20%) 0 0/18px 18px,var(--box);
   box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),0 14px 22px rgba(0,0,0,.35)}
@@ -146,7 +149,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <span class="bauble side" style="right:3%;--h:135px;--c:#e63946;--c2:#8d0f1b;--d:-3s"><i></i></span>
   </div>
 
-  <div class="kicker">✦ Mikołajki w rodzinie ✦</div>
   <h1>Losowanie prezentów</h1>
   <p class="lead">Kliknij <b>swój</b> prezent i wylosuj, komu kupujesz upominek. Nikt nie trafi na siebie ani na swoją drugą połówkę 🎅</p>
   <div class="count" id="count" hidden></div>
@@ -191,10 +193,10 @@ $("bulbs").innerHTML=Array.from({length:Math.max(12,Math.round(innerWidth/55))},
   loop();
 })();
 
-(()=>{ // odliczanie do Wigilii
-  const now=new Date(),eve=new Date(now.getFullYear(),11,24),days=Math.ceil((eve-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+(()=>{ // odliczanie do naszej Wigilii (19 grudnia)
+  const now=new Date(),eve=new Date(now.getFullYear(),11,19),days=Math.round((eve-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
   const el=$("count");el.hidden=false;
-  el.innerHTML=days>1?`🎄 Do Wigilii zostało <strong>${days}</strong> dni`:days===1?`🎄 Wigilia <strong>już jutro!</strong>`:days===0?`⭐ <strong>Dziś Wigilia!</strong>`:`🎁 Wesołych Świąt!`;
+  el.innerHTML=days>1?`🎄 Do naszej Wigilii zostało <strong>${days}</strong> dni`:days===1?`🎄 Nasza Wigilia <strong>już jutro!</strong>`:days===0?`⭐ <strong>Dziś nasza Wigilia!</strong>`:`🎁 Wesołych Świąt!`;
 })();
 
 function confetti(){
