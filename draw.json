@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-06T19:49:34.066Z",
+  "date": "2026-12-06T20:37:47.497Z",
   "pairs": [
     {
       "from": "marcin-ola",
-      "to": "lulek"
-    },
-    {
-      "from": "ola",
       "to": "mateusz"
     },
     {
+      "from": "ola",
+      "to": "lulek"
+    },
+    {
       "from": "mateusz",
-      "to": "ola"
+      "to": "marcin-ola"
     },
     {
       "from": "lulek",
@@ -19,7 +19,7 @@
     },
     {
       "from": "marcin-org",
-      "to": "marcin-ola"
+      "to": "ola"
     }
   ]
 }
