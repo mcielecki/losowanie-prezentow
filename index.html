@@ -267,7 +267,7 @@ function render(){
 
 async function load(){
   try{
-    const [p,d]=await Promise.all([getJSON("people.json"),getFresh("draw.json")]);
+    const [p,d]=await Promise.all([getFresh("people.json"),getFresh("draw.json")]);
     people=p.people;couples=p.couples||[];byId=Object.fromEntries(people.map(x=>[x.id,x]));
     date=d.date;pairs=d.code?decode(d.code):(d.pairs||[]);
     try{seen=JSON.parse(store.get(seenKey())||"{}")}catch(e){seen={}}

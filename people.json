@@ -1,10 +1,10 @@
 {
   "people": [
-    { "id": "marcin-ola", "name": "Marcin", "note": "z Olą" },
+    { "id": "marcin-ola", "name": "Marcin" },
     { "id": "ola", "name": "Ola" },
     { "id": "mateusz", "name": "Mateusz" },
     { "id": "lulek", "name": "Lulek" },
-    { "id": "marcin-org", "name": "Marcin", "note": "organizator" }
+    { "id": "marcin-org", "name": "Cinek" }
   ],
   "couples": [
     ["marcin-ola", "ola"],
