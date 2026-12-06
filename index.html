@@ -5,70 +5,160 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Losowanie prezentów</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f3b2e;--bg2:#0a2c22;--ink:#fff;--soft:#cfe3d9;--red:#e63946;--gold:#f4d58d;--tag:#fffaf0;--tagink:#1b1b1b}
+:root{color-scheme:dark;--night:#06231b;--fir:#0f3b2e;--fir2:#145a43;--ink:#fff;--soft:#d8ecdf;--red:#d62839;--red2:#a4161a;--gold:#f6c453;--gold2:#e0a526;--snow:#fffaf0;--paper:#fffaf0;--tagink:#1b1b1b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#1b5a45,transparent),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-h1{font:400 clamp(32px,6vw,52px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 10px;text-wrap:balance}
-h2.sec{font:400 26px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 16px}
-.wrap{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
-.lead{color:var(--soft);margin:0 0 8px;max-width:60ch}
-.meta{color:var(--gold);font-size:14px;margin:0 0 28px;min-height:1.5em}
-.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.tag{position:relative;background:var(--tag);color:var(--tagink);border:0;border-radius:10px;padding:30px 16px 18px;font:600 18px/1.2 Inter,sans-serif;cursor:pointer;min-height:96px;box-shadow:0 6px 0 var(--bg2),0 10px 24px rgba(0,0,0,.25);transition:transform .15s;text-align:center}
-.tag::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--gold)}
-.tag small{display:block;font-weight:400;font-size:13px;color:#666;margin-top:4px}
-.tag:hover{transform:translateY(-3px) rotate(-1deg)}
-.tag.seen{opacity:.55}
-.empty{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:28px;text-align:center;color:var(--soft);grid-column:1/-1}
-.all{margin-top:40px;display:none}
-.all.on{display:block}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.list li{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
-.list b{font-weight:600}.list span{color:var(--soft);font-size:14px}.list em{font:400 20px "DM Serif Display",Georgia,serif;font-style:normal;color:var(--gold)}
-footer{margin-top:40px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
-.link{background:none;border:0;color:var(--soft);opacity:.75;font:14px Inter,sans-serif;cursor:pointer;text-decoration:underline;padding:8px}
-.ov{position:fixed;inset:0;background:rgba(5,20,15,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
+  background:
+    radial-gradient(900px 500px at 15% -5%,rgba(246,196,83,.18),transparent 60%),
+    radial-gradient(1000px 600px at 85% 0%,rgba(214,40,57,.22),transparent 60%),
+    radial-gradient(1200px 800px at 50% 110%,#1b6b50,transparent 60%),
+    linear-gradient(#06231b,#0b3426 60%,#0f3b2e)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* --- girlanda lampek --- */
+.lights{position:relative;z-index:2;height:64px;overflow:hidden}
+.lights svg{position:absolute;inset:0;width:100%;height:100%}
+.bulbs{position:absolute;inset:0;display:flex;justify-content:space-around;padding:0 2vw}
+.bulb{position:relative;width:14px;height:22px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;margin-top:var(--y);background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:blink 1.6s infinite alternate;animation-delay:var(--d)}
+.bulb::before{content:"";position:absolute;top:-6px;left:3px;width:8px;height:7px;border-radius:2px;background:#2f3b35}
+@keyframes blink{0%,40%{opacity:1;box-shadow:0 0 16px 4px var(--c)}100%{opacity:.35;box-shadow:0 0 2px 0 var(--c)}}
+
+.wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:12px max(5vw,16px) 40px;text-align:center}
+
+/* --- bombki --- */
+.baubles{position:absolute;top:-64px;left:0;right:0;height:0;pointer-events:none}
+.bauble{position:absolute;top:0;width:2px;height:var(--h);background:linear-gradient(#cfd8d3,#8a9a92);transform-origin:top center;animation:sway 4s ease-in-out infinite alternate;animation-delay:var(--d)}
+.bauble i{position:absolute;bottom:-38px;left:-19px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff9 0 6%,transparent 22%),radial-gradient(circle at 50% 50%,var(--c),var(--c2));box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.bauble i::before{content:"";position:absolute;top:-6px;left:14px;width:12px;height:8px;border-radius:2px;background:linear-gradient(90deg,#b8862a,#f6d77a,#b8862a)}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media (max-width:640px){.bauble.side{display:none}}
+
+.kicker{display:inline-flex;gap:10px;align-items:center;color:var(--gold);font:600 13px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:28px 0 6px}
+h1{margin:0 0 14px;font:400 clamp(44px,10vw,92px)/1 Lobster,Georgia,serif;letter-spacing:.01em;
+  background:linear-gradient(100deg,#f6c453 0%,#fff3c4 22%,#f6c453 40%,#e0a526 60%,#fff3c4 80%,#f6c453 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35)) drop-shadow(0 0 22px rgba(246,196,83,.35));animation:shine 6s linear infinite;text-wrap:balance}
+@keyframes shine{to{background-position:-250% 0}}
+.lead{color:var(--soft);margin:0 auto 18px;max-width:56ch;font-size:17px}
+.lead b{color:#fff}
+.count{display:inline-flex;align-items:center;gap:10px;background:rgba(214,40,57,.18);border:1px solid rgba(246,196,83,.45);color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;margin-bottom:36px;box-shadow:0 0 24px rgba(214,40,57,.25)}
+.count strong{font:400 26px/1 Lobster,serif;color:var(--gold)}
+
+/* --- prezenty --- */
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:34px 22px;align-items:end;max-width:820px;margin:0 auto}
+.gift{--box:var(--red);--rib:var(--gold);--pat:rgba(255,255,255,.14);position:relative;display:block;width:100%;max-width:190px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.gift:nth-child(5n+2){--box:#1f7a4d;--rib:#d62839;--pat:rgba(255,255,255,.12)}
+.gift:nth-child(5n+3){--box:#f6c453;--rib:#c1121f;--pat:rgba(255,255,255,.35)}
+.gift:nth-child(5n+4){--box:#f3efe6;--rib:#1f7a4d;--pat:rgba(214,40,57,.18)}
+.gift:nth-child(5n+5){--box:#7b1e2b;--rib:#f6c453;--pat:rgba(255,255,255,.1)}
+.g-art{position:relative;height:150px}
+.g-body{position:absolute;left:8%;right:8%;bottom:0;height:62%;border-radius:4px 4px 8px 8px;
+  background:linear-gradient(90deg,transparent 43%,var(--rib) 43% 57%,transparent 57%),radial-gradient(var(--pat) 18%,transparent 20%) 0 0/18px 18px,var(--box);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),0 14px 22px rgba(0,0,0,.35)}
+.g-lid{position:absolute;left:2%;right:2%;bottom:60%;height:20%;border-radius:5px;
+  background:linear-gradient(90deg,transparent 42%,var(--rib) 42% 58%,transparent 58%),var(--box);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.25);transition:transform .25s}
+.g-bow{position:absolute;left:50%;bottom:80%;width:0;height:0}
+.g-bow::before,.g-bow::after{content:"";position:absolute;bottom:-4px;width:34px;height:24px;border:7px solid var(--rib);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:transparent}
+.g-bow::before{right:0;transform:rotate(-24deg)}
+.g-bow::after{left:0;transform:rotate(24deg)}
+.g-knot{position:absolute;left:50%;bottom:79%;width:14px;height:14px;margin-left:-7px;border-radius:4px;background:var(--rib);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.g-tag{position:relative;display:inline-block;margin-top:14px;background:var(--paper);color:var(--tagink);padding:8px 18px 8px 26px;border-radius:4px 10px 10px 4px;font:700 17px/1.2 Inter,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.25);transform:rotate(-3deg)}
+.g-tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--fir);box-shadow:inset 0 0 0 2px var(--gold)}
+.g-tag small{display:block;font-weight:400;font-size:12px;color:#666}
+.gift:hover,.gift:focus-visible{transform:translateY(-6px)}
+.gift:hover .g-art,.gift:focus-visible .g-art{animation:wiggle .5s}
+.gift:hover .g-lid{transform:translateY(-6px) rotate(-3deg)}
+@keyframes wiggle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.gift.seen .g-art{filter:saturate(.35) brightness(.8)}
+.gift.seen .g-tag{opacity:.7}
+.gift .done{display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);font-weight:600}
+.gift:focus-visible{outline:none}
+.gift:focus-visible .g-tag{outline:3px solid var(--gold);outline-offset:3px}
+.empty{grid-column:1/-1;background:rgba(255,255,255,.06);border:2px dashed rgba(246,196,83,.4);border-radius:16px;padding:32px;color:var(--soft);font-size:18px}
+
+/* --- śnieżny dół --- */
+.ground{position:relative;z-index:2;display:block;width:100%;height:120px;margin-top:20px}
+footer{position:relative;z-index:2;background:var(--snow);color:#2b4a3d;text-align:center;padding:0 16px 26px;font-size:14px;margin-top:-2px}
+footer button{background:none;border:0;color:#2b4a3d;text-decoration:underline;font:inherit;cursor:pointer;padding:8px}
+
+/* --- okno --- */
+.ov{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(20,90,67,.9),rgba(3,18,13,.95))}
 .ov.on{display:flex}
-.card{background:var(--tag);color:var(--tagink);border-radius:16px;padding:28px 24px;max-width:440px;width:100%;text-align:center;border-top:10px solid var(--red)}
-.card h2{font:400 28px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 8px}
+.card{position:relative;width:100%;max-width:460px;background:var(--paper);color:var(--tagink);border-radius:20px;padding:34px 24px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);
+  border:3px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px,#1f7a4d 28px 42px,#fff 42px 56px) border-box;animation:pop .35s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.card h2{font:400 36px/1.1 Lobster,Georgia,serif;color:var(--red2);margin:0 0 8px}
 .card p{margin:0 0 16px;color:#444}
-.card.admin{text-align:left}.card.admin p{font-size:14px}
-.card label{display:block;font:600 13px Inter,sans-serif;margin:12px 0 4px;color:#333}
-.card input{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;font:15px Inter,sans-serif;background:#fff;color:#111}
-.big{font:400 clamp(36px,9vw,52px)/1.1 "DM Serif Display",Georgia,serif;color:var(--red);margin:6px 0 18px;min-height:1.2em}
-.big.spin{color:#999}
-.big.done{animation:land .5s}
-@keyframes land{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.card.admin .row{justify-content:flex-start}
-.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:0;font:600 15px Inter,sans-serif;cursor:pointer}
+.card .holly{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.stage{position:relative;height:170px;margin:4px auto 10px;width:200px}
+.stage .g-art{height:170px}
+.stage.shake .g-art{animation:shake .12s 8 linear}
+@keyframes shake{25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
+.stage.open .g-lid,.stage.open .g-bow,.stage.open .g-knot{transition:transform .6s cubic-bezier(.2,.9,.3,1.4),opacity .6s;transform:translate(60px,-90px) rotate(35deg);opacity:0}
+.name{position:absolute;left:0;right:0;bottom:30%;font:400 clamp(36px,10vw,52px)/1 Lobster,Georgia,serif;color:var(--red2);opacity:0;transform:translateY(30px);transition:all .4s}
+.stage.open .name{opacity:1;transform:none}
+.stage.open .g-body{opacity:.18;transition:opacity .4s}
+.name.land{animation:land .6s}
+@keyframes land{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:0;font:700 16px Inter,sans-serif;cursor:pointer}
 .btn:disabled{opacity:.5;cursor:wait}
-.btn.p{background:var(--red);color:#fff}.btn.s{background:#e9e4d8;color:#222}
-.status{margin-top:14px;font-size:14px;color:#0f3b2e;min-height:1.4em}
-.status.err{color:var(--red)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.p{background:linear-gradient(var(--red),var(--red2));color:#fff;box-shadow:0 4px 0 #6d0f14}
+.btn.s{background:#ece6d8;color:#222;box-shadow:0 4px 0 #cfc6b2}
+.btn:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.confetti{position:fixed;left:50%;top:45%;width:10px;height:14px;z-index:11;pointer-events:none;background:var(--c);border-radius:2px;animation:boom 1.6s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* admin */
+.card.admin{text-align:left;max-width:560px;max-height:90vh;overflow:auto}
+.card.admin h2{text-align:center}
+.card label{display:block;font:600 13px Inter,sans-serif;margin:12px 0 4px;color:#333}
+.card input{width:100%;padding:11px 12px;border:1px solid #ccc;border-radius:10px;font:15px Inter,sans-serif;background:#fff;color:#111}
+.card ol{padding-left:20px;margin:0 0 12px;color:#444;font-size:14px}
+.card a{color:var(--red2)}
+.status{margin-top:12px;font-size:14px;color:#145a43;min-height:1.4em}
+.status.err{color:var(--red2)}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.list li{background:#f1ebdc;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.list em{font:400 20px Lobster,serif;font-style:normal;color:var(--red2)}
+.list span{color:#666;font-size:13px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="lights" aria-hidden="true">
+  <svg viewBox="0 0 1000 64" preserveAspectRatio="none"><path d="M0 8 Q 125 52 250 10 T 500 10 T 750 10 T 1000 8" fill="none" stroke="#24352d" stroke-width="3"/></svg>
+  <div class="bulbs" id="bulbs"></div>
+</div>
+
 <main class="wrap">
+  <div class="baubles" aria-hidden="true">
+    <span class="bauble side" style="left:3%;--h:120px;--c:#e63946;--c2:#8d0f1b;--d:-1s"><i></i></span>
+    <span class="bauble side" style="left:10%;--h:70px;--c:#f6c453;--c2:#a8740f;--d:-2.5s"><i></i></span>
+    <span class="bauble side" style="right:10%;--h:90px;--c:#2a9d6a;--c2:#0c4a31;--d:-.5s"><i></i></span>
+    <span class="bauble side" style="right:3%;--h:135px;--c:#e63946;--c2:#8d0f1b;--d:-3s"><i></i></span>
+  </div>
+
+  <div class="kicker">✦ Mikołajki w rodzinie ✦</div>
   <h1>Losowanie prezentów</h1>
-  <p class="lead">Kliknij <b>swoje</b> imię i wylosuj, komu kupujesz prezent. Nikt nie trafi na siebie ani na swoją parę (Marcin z Olą, Mateusz z Lulkiem).</p>
-  <p class="meta" id="meta">Wczytywanie…</p>
-  <div class="tags" id="tags"></div>
-
-  <section class="all" id="all">
-    <h2 class="sec">Wszystkie wyniki</h2>
-    <ul class="list" id="list"></ul>
-  </section>
-
-  <footer>
-    <button class="link" id="allBtn" hidden>Pokaż wszystkie wyniki</button>
-    <button class="link" id="adminOpen">Panel admina</button>
-  </footer>
+  <p class="lead">Kliknij <b>swój</b> prezent i wylosuj, komu kupujesz upominek. Nikt nie trafi na siebie ani na swoją drugą połówkę 🎅</p>
+  <div class="count" id="count" hidden></div>
+  <div class="gifts" id="gifts"></div>
 </main>
+
+<svg class="ground" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 70 C 200 20 340 100 560 60 S 900 10 1100 55 S 1350 80 1440 40 V120 H0Z" fill="#dfeee6"/>
+  <path d="M0 90 C 240 50 420 120 700 80 S 1100 40 1440 85 V120 H0Z" fill="#fffaf0"/>
+  <g fill="#0f3b2e"><path d="M120 92 l18-46 18 46z"/><path d="M110 104 l28-46 28 46z"/><path d="M1290 82 l16-40 16 40z"/><path d="M1282 96 l24-42 24 42z"/><path d="M1335 98 l14-32 14 32z"/></g>
+</svg>
+<footer><span id="footTxt">Wesołych Świąt! ❄</span><span id="adminWrap" hidden> · <button id="adminOpen">Panel admina</button></span></footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
 
@@ -76,119 +166,170 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const getJSON=f=>fetch(`${f}?t=${Date.now()}`,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isAdmin=new URLSearchParams(location.search).has("admin");
 
-// GitHub Pages trzyma pliki w cache do 10 min — wyniki czytamy prosto z repo (API), z fallbackiem na plik ze strony
+// ---------- dekoracje ----------
+const COLORS=["#ff4d5e","#f6c453","#3ddc84","#4cc9f0","#ff8fd8","#ffffff"];
+$("bulbs").innerHTML=Array.from({length:Math.max(12,Math.round(innerWidth/55))},(_,i)=>{
+  const t=i/Math.max(1,Math.round(innerWidth/55)-1),y=Math.round(8+Math.abs(Math.sin(t*Math.PI*4))*26);
+  return `<span class="bulb" style="--c:${COLORS[i%COLORS.length]};--d:${(i%4)*-.4}s;--y:${y}px"></span>`}).join("");
+
+(()=>{ // śnieg
+  const c=$("snow"),x=c.getContext("2d");if(reduced)return;
+  let W,H,flakes=[];
+  const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;
+    const n=Math.min(220,Math.round(innerWidth*innerHeight/7000));
+    flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.6+.8)*devicePixelRatio,s:Math.random()*.8+.35,w:Math.random()*Math.PI*2}))};
+  size();addEventListener("resize",size);
+  const loop=()=>{x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";x.beginPath();
+    for(const f of flakes){f.y+=f.s*devicePixelRatio;f.w+=.015;f.x+=Math.sin(f.w)*.5*devicePixelRatio;
+      if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.moveTo(f.x,f.y);x.arc(f.x,f.y,f.r,0,Math.PI*2)}
+    x.fill();requestAnimationFrame(loop)};
+  loop();
+})();
+
+(()=>{ // odliczanie do Wigilii
+  const now=new Date(),eve=new Date(now.getFullYear(),11,24),days=Math.ceil((eve-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  const el=$("count");el.hidden=false;
+  el.innerHTML=days>1?`🎄 Do Wigilii zostało <strong>${days}</strong> dni`:days===1?`🎄 Wigilia <strong>już jutro!</strong>`:days===0?`⭐ <strong>Dziś Wigilia!</strong>`:`🎁 Wesołych Świąt!`;
+})();
+
+function confetti(){
+  if(reduced)return;
+  for(let i=0;i<90;i++){const s=document.createElement("span");s.className="confetti";
+    const a=Math.random()*Math.PI*2,d=160+Math.random()*320;
+    s.style.cssText=`--c:${COLORS[i%COLORS.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+120}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}
+}
+
+// ---------- dane ----------
 const guessRepo=()=>{const h=location.hostname;if(!h.endsWith(".github.io"))return "";const o=h.split(".")[0];const r=location.pathname.split("/").filter(Boolean)[0];return `${o}/${r||h}`};
+// GitHub Pages trzyma pliki w cache do 10 min — losowanie czytamy prosto z repo (API), z fallbackiem na plik ze strony
 const getFresh=f=>{const repo=guessRepo();if(!repo)return getJSON(f);
   return fetch(`https://api.github.com/repos/${repo}/contents/${f}?ref=main&t=${Date.now()}`,{headers:{Accept:"application/vnd.github.raw+json"}})
     .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>getJSON(f))};
+const KEY="wesolych-swiat";
+const decode=s=>{const b=Uint8Array.from(atob(s),(c,i)=>c.charCodeAt(0)^KEY.charCodeAt(i%KEY.length));return JSON.parse(new TextDecoder().decode(b))};
 
-let people=[],byId={},couples=[],draw={date:null,pairs:[]},seen={};
+let people=[],byId={},couples=[],date=null,pairs=[],seen={};
 const label=p=>p.name+(p.note?` (${p.note})`:"");
 const fmt=d=>new Date(d).toLocaleString("pl-PL",{dateStyle:"long",timeStyle:"short"});
-const seenKey=()=>`seen:${draw.date}`;
-const target=id=>(draw.pairs.find(x=>x.from===id)||{}).to;
+const seenKey=()=>`seen:${date}`;
+const target=id=>(pairs.find(x=>x.from===id)||{}).to;
 const partner=id=>{const c=couples.find(c=>c.includes(id));return c&&c.find(x=>x!==id)};
 
+const giftArt=()=>`<div class="g-art"><div class="g-body"></div><div class="g-lid"></div><div class="g-knot"></div><div class="g-bow"></div></div>`;
+
 function render(){
-  const has=draw.date&&draw.pairs.length;
-  $("meta").textContent=has?`Losowanie przygotowane ${fmt(draw.date)}`:"";
-  $("allBtn").hidden=!has;
-  if(!has){$("tags").innerHTML=`<div class="empty">Losowanie jeszcze nie zostało przygotowane. 🎄</div>`;$("all").classList.remove("on");return}
-  $("tags").innerHTML=people.map(p=>`<button class="tag${seen[p.id]?" seen":""}" data-id="${esc(p.id)}">${esc(p.name)}${p.note?`<small>${esc(p.note)}</small>`:""}${seen[p.id]?`<small>już losował(a)</small>`:""}</button>`).join("");
-  $("list").innerHTML=draw.pairs.map(x=>`<li><b>${esc(label(byId[x.from]||{name:x.from}))}</b><span>kupuje dla</span><em>${esc(label(byId[x.to]||{name:x.to}))}</em></li>`).join("");
+  if(!date||!pairs.length){$("gifts").innerHTML=`<div class="empty">Mikołaj jeszcze nie przygotował losowania. Zajrzyj później! 🎅</div>`;return}
+  $("gifts").innerHTML=people.map(p=>`<button class="gift${seen[p.id]?" seen":""}" data-id="${esc(p.id)}" aria-label="${esc(label(p))}${seen[p.id]?", już wylosowane":""}">${giftArt()}<span class="g-tag">${esc(p.name)}${p.note?`<small>${esc(p.note)}</small>`:""}</span>${seen[p.id]?`<br><span class="done">✓ już wylosowane</span>`:""}</button>`).join("");
 }
 
 async function load(){
   try{
     const [p,d]=await Promise.all([getJSON("people.json"),getFresh("draw.json")]);
-    people=p.people;couples=p.couples||[];byId=Object.fromEntries(people.map(x=>[x.id,x]));draw=d;
+    people=p.people;couples=p.couples||[];byId=Object.fromEntries(people.map(x=>[x.id,x]));
+    date=d.date;pairs=d.code?decode(d.code):(d.pairs||[]);
     try{seen=JSON.parse(store.get(seenKey())||"{}")}catch(e){seen={}}
-    render();return d;
-  }catch(e){$("meta").textContent="Nie udało się wczytać losowania.";}
+    render();return {date,pairs};
+  }catch(e){$("gifts").innerHTML=`<div class="empty">Nie udało się wczytać losowania. Odśwież stronę.</div>`}
 }
 
-// --- losowanie przez uczestnika ---
+// ---------- losowanie ----------
 const ov=$("ov"),card=$("card");
-let spinTimer;
-const close=()=>{clearTimeout(spinTimer);ov.classList.remove("on");card.className="card";card.innerHTML="";render()};
+let timer;
+const close=()=>{clearTimeout(timer);ov.classList.remove("on");card.className="card";card.innerHTML="";render()};
 const open=(html,cls="")=>{card.className="card "+cls;card.innerHTML=html;ov.classList.add("on")};
 
 function ask(id){
   const p=byId[id];
-  open(`<h2>Jesteś ${esc(label(p))}?</h2><p>Upewnij się, że nikt nie patrzy na ekran.</p><div class="row"><button class="btn p" id="yes">Tak, losuję!</button><button class="btn s" id="no">Nie</button></div>`);
-  $("yes").onclick=()=>spin(id);$("no").onclick=close;$("yes").focus();
+  open(`<div class="holly">🎄</div><h2>Ho ho ho! Jesteś ${esc(p.name)}?</h2>${p.note?`<p style="margin-top:-6px">(${esc(p.note)})</p>`:""}<p>Upewnij się, że nikt nie zagląda Ci przez ramię 👀</p><div class="row"><button class="btn p" id="yes">Tak, losuję! 🎁</button><button class="btn s" id="no">To nie ja</button></div>`);
+  $("yes").onclick=()=>draw(id);$("no").onclick=close;$("yes").focus();
 }
 
-function spin(id){
-  const p=byId[id],to=target(id);
+function draw(id){
+  const p=byId[id],to=byId[target(id)];
   const pool=people.filter(x=>x.id!==id&&x.id!==partner(id));
-  open(`<p>${esc(p.name)}, losuję dla Ciebie…</p><div class="big spin" id="big" aria-live="polite">🎁</div><div class="row" id="after"></div>`);
-  const big=$("big");
-  let i=Math.floor(Math.random()*pool.length),step=0;const steps=reduced?0:22;
-  const tick=()=>{
+  open(`<div class="holly">⭐</div><p id="msg">${esc(p.name)}, Mikołaj losuje…</p><div class="stage" id="stage">${giftArt()}<div class="name" id="nm" aria-live="polite"></div></div><div id="after"></div>`);
+  const stage=$("stage"),nm=$("nm");
+  stage.classList.add("shake");
+  let i=Math.floor(Math.random()*pool.length),step=0;const steps=reduced?0:20;
+  const spin=()=>{
     if(step>=steps){
-      big.textContent=byId[to].name;big.className="big done";
-      card.querySelector("p").textContent=`${p.name}, kupujesz prezent dla:`;
-      $("after").innerHTML=`<p style="width:100%;margin:0 0 12px">Zapamiętaj i nikomu nie mów 🎁</p><button class="btn p" id="hide">Schowaj</button>`;
+      nm.textContent=to.name;nm.classList.add("land");
+      $("msg").textContent=`${p.name}, kupujesz prezent dla:`;
+      $("after").innerHTML=`${to.note?`<p style="margin:-4px 0 10px">(${esc(to.note)})</p>`:""}<p>Zapamiętaj i nikomu nie mów! 🤫</p><div class="row"><button class="btn p" id="hide">Schowaj</button></div>`;
+      confetti();
       seen[id]=1;store.set(seenKey(),JSON.stringify(seen));
       $("hide").onclick=close;$("hide").focus();return;
     }
-    big.textContent=pool[i++%pool.length].name;step++;
-    spinTimer=setTimeout(tick,60+step*step*1.1);
+    nm.textContent=pool[i++%pool.length].name;step++;
+    timer=setTimeout(spin,55+step*step*1.2);
   };
-  tick();
+  timer=setTimeout(()=>{stage.classList.remove("shake");stage.classList.add("open");spin()},reduced?0:1000);
 }
 
-$("tags").addEventListener("click",e=>{const b=e.target.closest(".tag");if(b)ask(b.dataset.id)});
+$("gifts").addEventListener("click",e=>{const b=e.target.closest(".gift");if(b)ask(b.dataset.id)});
 ov.addEventListener("click",e=>{if(e.target===ov)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on"))close()});
 
-$("allBtn").onclick=()=>{
-  const all=$("all");
-  if(all.classList.contains("on")){all.classList.remove("on");$("allBtn").textContent="Pokaż wszystkie wyniki";return}
-  if(!confirm("Pokazać wyniki wszystkich osób? Zobaczysz też, kto kupuje prezent dla Ciebie."))return;
-  all.classList.add("on");$("allBtn").textContent="Ukryj wszystkie wyniki";all.scrollIntoView({behavior:reduced?"auto":"smooth"});
-};
-
-// --- admin ---
+// ---------- admin (tylko pod ?admin, wyniki dopiero po sprawdzeniu tokena) ----------
+if(isAdmin){$("adminWrap").hidden=false;$("adminOpen").onclick=()=>adminPanel()}
 let polling;
-$("adminOpen").onclick=()=>{
+async function checkToken(repo,tok){
+  const r=await fetch(`https://api.github.com/repos/${repo}`,{headers:{Authorization:`Bearer ${tok}`,Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error(r.status===401?"Token jest nieprawidłowy albo wygasł.":`GitHub odpowiedział ${r.status}.`);
+  const j=await r.json();if(!j.permissions||!j.permissions.push)throw new Error("Ten token nie ma uprawnień do tego repo.");
+}
+function adminPanel(){
   const repo=store.get("repo")||guessRepo();
   open(`<h2>Panel admina</h2>
-    <p>Najprościej: w repo wejdź w <a href="https://github.com/${esc(repo)}/actions/workflows/pages.yml" target="_blank" rel="noopener">Actions → Run workflow</a> i wybierz <b>losuj</b> albo <b>wyczysc</b>.</p>
-    <p>Albo wklej token GitHub i użyj przycisków poniżej. Token zostaje tylko w tej przeglądarce.</p>
+    <p>Wklej token GitHub, żeby zobaczyć wyniki i losować od nowa. Token zostaje tylko w tej przeglądarce.</p>
+    <ol><li>Wejdź na <a href="https://github.com/settings/tokens/new?scopes=repo&description=losowanie-prezentow" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (zaznaczone już będzie <b>repo</b>).</li><li>Na dole kliknij <b>Generate token</b> i skopiuj go tutaj.</li></ol>
     <label for="repo">Repozytorium</label><input id="repo" value="${esc(repo)}" autocomplete="off">
-    <label for="tok">Token GitHub</label><input id="tok" type="password" value="${esc(store.get("tok"))}" placeholder="ghp_… lub github_pat_…" autocomplete="off">
-    <div class="row"><button class="btn p" data-act="losuj">Losuj od nowa</button><button class="btn s" data-act="wyczysc">Wyczyść</button><button class="btn s" id="admClose">Zamknij</button></div>
-    <div class="status" id="status" role="status"></div>`,"admin");
-  $("admClose").onclick=close;
-  card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>dispatch(b.dataset.act));
-};
-
-async function dispatch(act){
-  const status=$("status"),say=(t,err)=>{status.textContent=t;status.className="status"+(err?" err":"")};
+    <label for="tok">Token</label><input id="tok" type="password" value="${esc(store.get("tok"))}" placeholder="ghp_…" autocomplete="off">
+    <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn p" id="login">Zaloguj</button><button class="btn s" id="admClose">Zamknij</button></div>
+    <div class="status" id="status" role="status"></div><div id="adm"></div>`,"admin");
+  $("admClose").onclick=close;$("login").onclick=login;
+  if(store.get("tok"))login();
+}
+const say=(t,err)=>{const s=$("status");if(s){s.textContent=t;s.className="status"+(err?" err":"")}};
+async function login(){
   const repo=$("repo").value.trim(),tok=$("tok").value.trim();
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return say("Podaj repozytorium w formie login/nazwa.",1);
-  if(!tok)return say("Podaj token.",1);
-  if(!confirm(act==="losuj"?"Przygotować nowe losowanie? Poprzednie przestanie obowiązywać.":"Na pewno wyczyścić losowanie?"))return;
-  store.set("repo",repo);store.set("tok",tok);
+  if(!tok)return say("Wklej token.",1);
+  say("Sprawdzam token…");
+  try{await checkToken(repo,tok)}catch(e){store.del("tok");return say(e.message,1)}
+  store.set("repo",repo);store.set("tok",tok);say("Zalogowano ✔");
+  adminView();
+}
+function adminView(){
+  const has=date&&pairs.length;
+  $("adm").innerHTML=`<p style="margin-top:14px"><b>${has?`Losowanie z ${esc(fmt(date))}`:"Brak losowania"}</b></p>
+    ${has?`<ul class="list">${pairs.map(x=>`<li><b>${esc(label(byId[x.from]||{name:x.from}))}</b><span>kupuje dla</span><em>${esc(label(byId[x.to]||{name:x.to}))}</em></li>`).join("")}</ul>`:""}
+    <div class="row" style="justify-content:flex-start;margin-top:16px"><button class="btn p" data-act="losuj">Losuj od nowa</button><button class="btn s" data-act="wyczysc">Wyczyść</button><button class="btn s" id="logout">Wyloguj</button></div>`;
+  $("logout").onclick=()=>{store.del("tok");$("tok").value="";$("adm").innerHTML="";say("Wylogowano.")};
+  card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>dispatch(b.dataset.act));
+}
+async function dispatch(act){
+  const repo=store.get("repo"),tok=store.get("tok");
+  if(!confirm(act==="losuj"?"Wylosować nowe pary? Poprzednie losowanie przestanie obowiązywać.":"Na pewno wyczyścić losowanie?"))return;
   const btns=card.querySelectorAll("[data-act]");btns.forEach(x=>x.disabled=true);
   say("Uruchamiam…");
   try{
     const r=await fetch(`https://api.github.com/repos/${repo}/actions/workflows/pages.yml/dispatches`,{method:"POST",headers:{Authorization:`Bearer ${tok}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify({ref:"main",inputs:{akcja:act}})});
     if(r.status!==204){const j=await r.json().catch(()=>({}));throw new Error(`${r.status} ${j.message||""}`)}
     say("Ruszyło! Czekam na wynik (ok. 1 min)…");
-    const before=draw.date;clearInterval(polling);let n=0;
+    const before=date;clearInterval(polling);let n=0;
     polling=setInterval(async()=>{n++;const d=await load();
       const changed=d&&(act==="losuj"?d.date&&d.date!==before:!d.date);
-      if(changed){clearInterval(polling);if($("status")){say("Gotowe ✔");btns.forEach(x=>x.disabled=false)}}
-      else if(n>24){clearInterval(polling);if($("status")){say("Trwa dłużej niż zwykle — sprawdź zakładkę Actions w repo.",1);btns.forEach(x=>x.disabled=false)}}
+      if(changed){clearInterval(polling);if($("adm")){say("Gotowe ✔");adminView()}}
+      else if(n>24){clearInterval(polling);say("Trwa dłużej niż zwykle — sprawdź zakładkę Actions w repo.",1);btns.forEach(x=>x.disabled=false)}
     },15000);
-  }catch(e){say(`Błąd: ${e.message}. Sprawdź token i nazwę repo.`,1);btns.forEach(x=>x.disabled=false)}
+  }catch(e){say(`Błąd: ${e.message}`,1);btns.forEach(x=>x.disabled=false)}
 }
 
 load();
