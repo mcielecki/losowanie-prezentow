@@ -1,25 +1,4 @@
 {
-  "date": "2026-12-06T20:37:47.497Z",
-  "pairs": [
-    {
-      "from": "marcin-ola",
-      "to": "mateusz"
-    },
-    {
-      "from": "ola",
-      "to": "lulek"
-    },
-    {
-      "from": "mateusz",
-      "to": "marcin-ola"
-    },
-    {
-      "from": "lulek",
-      "to": "marcin-org"
-    },
-    {
-      "from": "marcin-org",
-      "to": "ola"
-    }
-  ]
+  "date": "2026-12-06T21:17:39.814Z",
+  "code": "LB5RCR4WDkoXURoIExceC14AABhBRA8HGEtbVhsQHwoHWx5EVlERGw4ZVV9RAAAYQUQPBxhLW1YaBAEMBRdOB18UVRRND1UDAQABW1lKQBIDDBQHDUdfTRgWQVIPHBsIQwlbHlEJHhYOShdRGxwNERxHX00YFkFSDx4WGwIdGUgcAw1bHkRWUREbDhlVX1ECDQsAAUNeGBsGVltHBwBOQ0EFTAcSHBIOVRgu"
 }
